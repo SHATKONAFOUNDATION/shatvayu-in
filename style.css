@@ -1,21 +1,33 @@
+/* --- GLOBAL VARIABLES & BRAND IDENTITY --- */
 :root {
     --navy: #0A192F;
     --gold: #D4AF37;
+    --saffron: #E67E22;
+    --india-green: #218C53;
+    --medical-blue: #2980b9;
     --light: #F8FAFC;
+    --text-gray: #4A5568;
 }
 
 body {
     margin: 0;
-    font-family: 'Inter', sans-serif;
+    font-family: 'Inter', -apple-system, sans-serif;
     background: var(--light);
+    color: var(--navy);
+    line-height: 1.6;
 }
 
+/* --- NAVIGATION & HERO --- */
 .india-nav {
     display: flex;
     justify-content: space-between;
+    align-items: center;
     padding: 20px 8%;
     background: var(--navy);
     color: white;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
 }
 
 .in-tag { color: var(--gold); font-weight: bold; }
@@ -24,32 +36,404 @@ body {
     height: 60vh;
     background: linear-gradient(rgba(10, 25, 47, 0.8), rgba(10, 25, 47, 0.8)), url('assets/clinic-bg.jpg');
     background-size: cover;
+    background-position: center;
     display: flex;
     align-items: center;
     justify-content: center;
     text-align: center;
     color: white;
+    padding: 0 20px;
 }
 
-.location-grid {
+/* --- ROYAL ENTRY: CERTIFICATION SECTION --- */
+.royal-entry {
+    background: radial-gradient(circle at center, #ffffff 0%, #f4f7f9 100%);
+    padding: 100px 20px;
+    text-align: center;
+}
+
+.royal-title {
+    font-size: 2.8rem;
+    color: var(--navy);
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    margin-bottom: 10px;
+    font-weight: 800;
+}
+
+.lead {
+    font-size: 1.1rem;
+    color: var(--text-gray);
+    margin-bottom: 50px;
+}
+
+.course-features-royal {
+    display: flex;
+    justify-content: center;
+    align-items: stretch;
+    gap: 30px;
+    flex-wrap: wrap;
+    margin-top: 50px;
+}
+
+/* --- FEATURE CARDS (Clinical White with Shadow Touch) --- */
+.feature-card {
+    background: #ffffff;
+    padding: 50px 30px;
+    width: 320px;
+    border-radius: 24px;
+    text-align: center;
+    transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    box-shadow: 0 10px 30px rgba(10, 25, 47, 0.05); 
+    border: 1px solid #f0f4f8;
+    position: relative;
+    opacity: 0;
+    animation: fadeInUp 0.8s ease forwards;
+}
+
+/* Animation Delays for staggered entrance */
+.royal-blue { animation-delay: 0.2s; }
+.royal-gold { animation-delay: 0.4s; transform: scale(1.1); z-index: 10; border-color: #E2E8F0; }
+.royal-emerald { animation-delay: 0.6s; }
+
+/* The Floating Touch Effect */
+.feature-card:hover {
+    transform: translateY(-20px) scale(1.05);
+    box-shadow: 0 40px 70px rgba(0, 0, 0, 0.15); 
+    cursor: pointer;
+    border-color: #cbd5e0;
+}
+
+.royal-gold:hover {
+    transform: translateY(-20px) scale(1.15);
+    box-shadow: 0 40px 80px rgba(10, 25, 47, 0.2);
+}
+
+/* --- SHATKONA STAR (HEXAGRAM) LOGIC --- */
+.icon-circle {
+    width: 90px;
+    height: 90px;
+    margin: 0 auto 25px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    background: transparent !important;
+    border: none !important;
+    animation: breathPulse 4s ease-in-out infinite;
+}
+
+.icon-circle::before {
+    content: '';
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background: currentColor; 
+    opacity: 0.8; 
+    clip-path: polygon(50% 0%, 65% 25%, 93% 25%, 78% 50%, 93% 75%, 65% 75%, 50% 100%, 35% 75%, 7% 75%, 22% 50%, 7% 25%, 35% 25%);
+    animation: shatkonaRotate 15s linear infinite;
+}
+
+/* Tiranga Star Colors */
+.royal-blue .icon-circle { color: var(--saffron); }
+.royal-gold .icon-circle { color: var(--navy); opacity: 0.9; }
+.royal-emerald .icon-circle { color: var(--india-green); }
+
+.icon-circle span {
+    position: relative;
+    z-index: 2;
+    font-size: 1.8rem;
+    font-weight: 900;
+    color: inherit;
+}
+
+.feature-card h4 {
+    font-size: 1.3rem;
+    margin-bottom: 15px;
+    font-weight: 700;
+    color: var(--navy);
+}
+
+.feature-card p {
+    font-size: 0.95rem;
+    color: var(--text-gray);
+}
+
+/* --- RESPONSIVE DUAL FRAMEWORK --- */
+.dual-framework {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 30px;
+    padding: 80px 5%;
+    background-color: #f8fafc;
+}
+
+.framework-container {
+    background: #ffffff;
+    border-radius: 24px;
+    padding: 40px 25px;
+    flex: 1;
+    min-width: 320px; /* Ensures boxes don't get too skinny */
+    max-width: 520px;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    transition: all 0.4s ease;
+    position: relative;
+}
+
+/* 1. Foundation Pillars (Saffron) */
+.foundation-pillars {
+    border: 2px solid var(--saffron);
+    box-shadow: 0 10px 30px rgba(230, 126, 34, 0.05);
+}
+
+.foundation-pillars h3 {
+    color: var(--saffron);
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    margin-bottom: 5px;
+}
+
+/* 2. Practitioner Modules (Medical Blue) */
+.practitioner-modules {
+    border: 2px solid var(--medical-blue);
+    box-shadow: 0 10px 30px rgba(41, 128, 185, 0.05);
+}
+
+.practitioner-modules h3 {
+    color: var(--medical-blue);
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    margin-bottom: 5px;
+}
+
+/* --- THE RESPONSIVE PILLAR/MODULE BADGES --- */
+.badge-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-    gap: 20px;
-    padding: 50px 8%;
+    /* Responsive Grid: 3 columns on desktop, 2 on tablet, 1 on small mobile */
+    grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
+    gap: 12px;
+    margin-top: 25px;
 }
 
-.city-card {
-    background: white;
+.pillar-badge, .module-badge {
+    padding: 15px 10px;
+    font-size: 0.85rem;
+    font-weight: 700;
+    border-radius: 12px;
+    background: #ffffff;
+    border: 1px solid #edf2f7;
+    text-transform: uppercase;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    min-height: 50px;
+}
+
+/* Interaction Design for Foundation */
+.foundation-pillars .pillar-badge {
+    color: #b35d10;
+    border-color: rgba(230, 126, 34, 0.2);
+}
+
+.foundation-pillars .pillar-badge:hover {
+    background: var(--saffron);
+    color: #ffffff;
+    transform: scale(1.05);
+    box-shadow: 0 5px 15px rgba(230, 126, 34, 0.3);
+}
+
+/* Interaction Design for Practitioner */
+.practitioner-modules .module-badge {
+    color: #1f618d;
+    border-color: rgba(41, 128, 185, 0.2);
+}
+
+.practitioner-modules .module-badge:hover {
+    background: var(--medical-blue);
+    color: #ffffff;
+    transform: scale(1.05);
+    box-shadow: 0 5px 15px rgba(41, 128, 185, 0.3);
+}
+
+/* Responsive Scaling for Heading */
+@media (max-width: 480px) {
+    .badge-grid {
+        grid-template-columns: 1fr 1fr; /* Stays 2 columns on tiny screens */
+    }
+    .framework-container {
+        padding: 30px 15px;
+    }
+}
+/* --- ACTION BUTTON --- */
+.action-footer {
+    width: 100%;
+    text-align: center;
+    margin-top: 40px;
+}
+
+.btn-enroll {
+    background: var(--navy);
+    color: white;
+    padding: 20px 60px;
+    border: none;
+    border-radius: 50px;
+    font-size: 1.2rem;
+    font-weight: 800;
+    cursor: pointer;
+    box-shadow: 0 10px 20px rgba(10, 25, 47, 0.2);
+    transition: 0.3s;
+}
+
+.btn-enroll:hover {
+    background: var(--saffron);
+    transform: translateY(-5px);
+    box-shadow: 0 15px 30px rgba(230, 126, 34, 0.3);
+}
+
+/* --- KEYFRAMES --- */
+@keyframes shatkonaRotate {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
+@keyframes breathPulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.05); opacity: 0.8; }
+    100% { transform: scale(1); }
+}
+
+@keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(40px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* --- RESPONSIVENESS --- */
+@media (max-width: 768px) {
+    .royal-title { font-size: 2rem; }
+    .feature-card { width: 100%; }
+    .badge-grid { grid-template-columns: repeat(2, 1fr); }
+    .royal-gold { transform: scale(1); }
+}
+.clinical-protocol-grid {
+    padding: 80px 8%;
+    background: #ffffff;
+}
+
+.protocol-header {
+    text-align: center;
+    margin-bottom: 60px;
+}
+
+.intervention-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px;
+}
+
+.intervention-card {
     padding: 30px;
-    border-radius: 10px;
-    box-shadow: 0 4px 6px rgba(0,0,0,0.05);
-    border-top: 4px solid var(--gold);
+    border: 1px solid #edf2f7;
+    border-radius: 12px;
+    background: #fdfdfd;
+    transition: all 0.3s ease;
+    border-left: 5px solid var(--navy); /* Precision Blue */
 }
 
-.status {
+.intervention-card:hover {
+    background: #ffffff;
+    box-shadow: 0 20px 40px rgba(10, 25, 47, 0.08);
+    transform: translateX(5px);
+}
+
+.protocol-tag {
     font-size: 0.7rem;
-    font-weight: bold;
-    padding: 5px 10px;
-    background: #e2e8f0;
-    border-radius: 4px;
+    font-weight: 800;
+    text-transform: uppercase;
+    color: var(--saffron);
+    letter-spacing: 1px;
+    margin-bottom: 10px;
+}
+
+.intervention-card h4 {
+    margin: 10px 0;
+    font-size: 1.2rem;
+    color: var(--navy);
+}
+
+.intervention-card p {
+    font-size: 0.9rem;
+    color: var(--text-gray);
+    line-height: 1.5;
+}
+/* Container for the specific card */
+.card {
+    background: #ffffff;
+    border-radius: 16px;
+    padding: 40px 25px;
+    text-align: center;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+    transition: all 0.3s ease-in-out;
+    border: 1px solid #f0f0f0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    cursor: pointer;
+}
+
+/* Hover effect to show interactivity */
+.card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 20px 40px rgba(26, 42, 58, 0.1);
+    border-color: #e67e22; /* Saffron Mission color */
+}
+
+/* The Icon Styling */
+.icon {
+    font-size: 3rem;
+    margin-bottom: 20px;
+    background: #fdf2e9; /* Soft saffron background */
+    width: 80px;
+    height: 80px;
+    line-height: 80px;
+    border-radius: 50%;
+    display: inline-block;
+}
+
+/* Paragraph text for the 140 crore mission */
+.card p {
+    font-size: 1.1rem;
+    color: #4a5568;
+    line-height: 1.6;
+    margin-bottom: 25px;
+}
+
+/* The Partner Portal Button/Link Styling */
+.btn-link {
+    display: inline-block;
+    background: #1a2a3a; /* Deep Navy Authority */
+    color: #ffffff;
+    padding: 12px 24px;
+    border-radius: 8px;
+    font-weight: 600;
+    font-size: 0.95rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    transition: background 0.3s ease;
+    border: 2px solid transparent;
+}
+
+/* Button hover effect */
+.card:hover .btn-link {
+    background: #e67e22; /* Changes to Saffron on card hover */
+    color: #fff;
+}
+
+.btn-link:hover {
+    background: #d35400; /* Darker saffron on direct hover */
+    box-shadow: 0 4px 12px rgba(230, 126, 34, 0.3);
 }

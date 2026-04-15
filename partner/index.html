@@ -1,0 +1,99 @@
+<main class="container">
+    <nav class="portal-nav" style="display: flex; justify-content: space-between; align-items: center; padding: 15px 5%; background: #1a2a3a; color: white;">
+    <a href="../index.html" style="color: #e67e22; text-decoration: none; font-weight: bold; font-size: 0.9rem;">
+        ← Back to Mission 2047
+    </a>
+    
+    <div class="portal-brand" style="font-weight: bold; letter-spacing: 1px;">
+        SHATVAYU <span style="color: #e67e22;">PARTNER HUB</span>
+    </div>
+</nav>
+    <div class="progress-bar hidden" id="progressBar">
+        <div class="step" data-step="1">1. Credentialing</div>
+        <div class="step" data-step="2">2. Training</div>
+        <div class="step" data-step="3">3. Procurement</div>
+        <div class="step" data-step="4">4. Activation</div>
+    </div>
+
+    <section class="onboarding-step" id="loginGate">
+        <div class="auth-card">
+            <h3>Professional BPT Gateway</h3>
+            <p>Verify your clinical identity via Mobile OTP to access the G.U.R.U. Portal.</p>
+            <div id="auth-step-1">
+                <div class="phone-input-group" style="display: flex; align-items: center; border: 1px solid #ccc; border-radius: 8px; padding: 5px 15px; margin-bottom: 20px;">
+                    <span class="country-code" style="font-weight: bold; border-right: 1px solid #ddd; padding-right: 10px; margin-right: 10px;">+91</span>
+                    <input type="tel" id="bptPhone" placeholder="Enter Mobile Number" pattern="[0-9]{10}" maxlength="10" inputmode="numeric" style="border: none; outline: none; flex: 1; padding: 10px; font-size: 1.1rem; letter-spacing: 2px;">
+                </div>
+                <button onclick="triggerSovereignSMS()" class="btn-primary" style="width: 100%;">Request Access Code</button>
+            </div>
+            <div id="auth-step-2" style="display:none;">
+                <p style="color: #e67e22; font-weight: bold;">Code sent to your mobile.</p>
+                <input type="text" id="otpCode" placeholder="······" maxlength="6" inputmode="numeric" style="width: 100%; text-align: center; font-size: 2rem; letter-spacing: 10px; padding: 10px; margin-bottom: 20px; border-radius: 8px; border: 1px solid #e67e22;">
+                <button onclick="finalizeBPTLogin()" class="btn-primary" style="background-color: #27ae60; width: 100%;">Verify & Access Hub</button>
+            </div>
+        </div>
+    </section>
+
+    <section class="onboarding-step hidden" id="step1">
+        <h2>Step 1: Clinical & Legal Credentialing</h2>
+        <form id="credentialForm">
+            <div class="form-group">
+                <label>Lead BPT Council Registration No.</label>
+                <input type="text" id="bptReg" placeholder="IAP or State Council No." required>
+            </div>
+            <div class="form-group">
+                <label>Upload Clinical License (PDF)</label>
+                <input type="file" accept="application/pdf" required>
+            </div>
+            <button type="button" class="btn-primary" onclick="nextStep(2)">Proceed to Training</button>
+        </form>
+    </section>
+
+    <section class="onboarding-step hidden" id="step2">
+        <h2>Step 2: G.U.R.U. Training Enrollment</h2>
+        <p>Master the 15-minute Shatkona Reset Protocol.</p>
+        <div class="form-group">
+            <label>Aadhaar (For NSDC Skill Credits)</label>
+            <input type="text" placeholder="12-Digit Aadhaar No.">
+        </div>
+        <button type="button" class="btn-primary" onclick="nextStep(3)">Select Station Kit</button>
+    </section>
+
+    <section class="onboarding-step hidden" id="step3">
+        <section class="onboarding-step hidden" id="step3">
+    <h2>Step 3: Shatkona Station Procurement</h2>
+    <div class="kit-summary" style="border: 2px solid #e67e22; padding: 25px; border-radius: 12px; margin-bottom: 25px; background: #fffaf5;">
+        <h3 style="color: #1a2a3a; margin-top: 0;">G.U.R.U. Starter Kit</h3>
+        <ul style="font-size: 0.9rem; color: #4a5568; padding-left: 20px;">
+            <li>Bithika Iridoid-Agar Lotion (5L)</li>
+            <li>FasciaMax Sculpture Tools (Grade A)</li>
+            <li>Clinical Wall Plaque & Branding Kit</li>
+        </ul>
+        <div style="font-size: 1.6rem; font-weight: 800; color: #1a2a3a; border-top: 1px solid #e67e22; padding-top: 15px; margin-top: 15px;">
+            Total: ₹24,999 <span style="font-size: 0.9rem; font-weight: 400;">+ GST</span>
+        </div>
+    </div>
+
+    <div class="payment-methods" style="margin-bottom: 25px;">
+        <h4 style="margin-bottom: 15px; color: #1a2a3a;">Choose Payment Gateway</h4>
+        <div class="gateway-option" style="display: flex; gap: 15px; flex-wrap: wrap;">
+            <label style="flex: 1; border: 1px solid #ddd; padding: 15px; border-radius: 8px; cursor: pointer; display: flex; align-items: center; gap: 10px;">
+                <input type="radio" name="gateway" value="Razorpay" checked> 
+                <strong>Razorpay</strong> (UPI, Cards, NetBanking)
+            </label>
+            <label style="flex: 1; border: 1px solid #ddd; padding: 15px; border-radius: 8px; cursor: pointer; display: flex; align-items: center; gap: 10px;">
+                <input type="radio" name="gateway" value="PhonePe"> 
+                <strong>PhonePe Business</strong> (Fastest UPI)
+            </label>
+        </div>
+    </div>
+
+    <button type="button" class="btn-primary" id="payBtn" onclick="initiatePayment()" style="background-color: #27ae60; width: 100%; height: 55px; font-size: 1.1rem;">
+        Complete Order & Activate License
+    </button>
+</section>
+
+<section class="onboarding-step hidden" id="paymentStatus">
+    <div id="statusContainer" style="text-align: center; padding: 40px; border-radius: 15px;">
+        </div>
+</section>
